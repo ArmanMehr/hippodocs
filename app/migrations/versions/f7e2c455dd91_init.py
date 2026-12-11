@@ -10,8 +10,7 @@ from collections.abc import Sequence
 
 import sqlalchemy as sa
 from alembic import op
-
-import app
+from pgvector.sqlalchemy import Vector
 
 # revision identifiers, used by Alembic.
 revision: str = "f7e2c455dd91"
@@ -33,7 +32,7 @@ def upgrade() -> None:
     op.create_table(
         "documents",
         sa.Column("document_id", sa.Integer(), autoincrement=True, nullable=False),
-        sa.Column("content", app.adapters.orm.ContentType(), nullable=False),
+        sa.Column("content", sa.Text(), nullable=False),
         sa.Column("workspace_id", sa.Integer(), nullable=False),
         sa.Column("title", sa.String(length=255), nullable=True),
         sa.Column("is_preprocessed", sa.Boolean(), nullable=False),
@@ -52,10 +51,8 @@ def upgrade() -> None:
         "chunks",
         sa.Column("chunk_id", sa.Integer(), autoincrement=True, nullable=False),
         sa.Column("document_id", sa.Integer(), nullable=False),
-        sa.Column("content", app.adapters.orm.ContentType(), nullable=False),
-        sa.Column(
-            "embedding_vector", app.adapters.orm.EmbeddingVector(dim=384), nullable=True
-        ),
+        sa.Column("content", sa.Text(), nullable=False),
+        sa.Column("embedding_vector", Vector(384), nullable=True),
         sa.Column("embedding_model_id", sa.String(length=255), nullable=True),
         sa.ForeignKeyConstraint(
             ["document_id"], ["documents.document_id"], ondelete="CASCADE"

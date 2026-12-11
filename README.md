@@ -59,7 +59,6 @@ Settings can be supplied as environment variables or in `.env`. The names below 
 | `EMBEDDING_MODEL` | `text-embedding-3-small` | Embedding model name. |
 | `EMBEDDING_MAX_RETRIES` | `5` | Retry limit for OpenAI-compatible embedding requests. |
 | `EMBEDDING_MAX_BATCH_SIZE` | `256` | Maximum embedding batch size. |
-| `DIMENSIONS` | `384` | Embedding vector dimensions. The selected model must support this dimension. |
 | `LLM_PROVIDER` | `openai` | Chat provider: `openai` or `ollama`. |
 | `LLM_BASE_URL` | empty | OpenAI-compatible chat API URL; for Ollama, defaults to `http://localhost:11434`. |
 | `LLM_MODEL` | `gpt-6-nano` | Chat model name. |
@@ -76,6 +75,8 @@ Settings can be supplied as environment variables or in `.env`. The names below 
 | `LANGFUSE_HOST` | empty | Alternative Langfuse server URL. |
 
 Langfuse tracing is disabled unless both keys are set. `ENV`, `LOG_LEVEL`, and `LOG_JSON` configure the environment and logging; see `app/configs.py` for the full settings list.
+
+Embedding dimensions are fixed at `384` in `app/configs.py` . Changing them requires a database migration and re-embedding stored content.
 
 ## Development
 

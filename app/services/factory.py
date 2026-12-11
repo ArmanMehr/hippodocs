@@ -17,7 +17,7 @@ from app.adapters.text_embedder import (
     LangChainOpenAITextEmbedder,
 )
 from app.adapters.text_splitter import LangChainRecursiveTextSplitter
-from app.configs import get_settings
+from app.configs import EMBEDDING_DIMENSIONS, get_settings
 from app.exceptions import UnsupportedProvider
 from app.observability import create_langchain_callback_handler, get_langfuse_client
 from app.services.ports import (
@@ -94,7 +94,7 @@ def create_text_embedder() -> TextEmbedder:
         s.EMBEDDING_PROVIDER,
         s.EMBEDDING_MODEL,
         s.EMBEDDING_BASE_URL,
-        s.DIMENSIONS,
+        EMBEDDING_DIMENSIONS,
     )
 
 

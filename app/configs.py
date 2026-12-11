@@ -24,6 +24,7 @@ Security rules:
 
 SUPPORTED_LLM_PROVIDERS = Literal["ollama", "openai"]
 SUPPORTED_EMBEDDING_PROVIDERS = Literal["ollama", "openai"]
+EMBEDDING_DIMENSIONS = 384
 
 
 class Configs(BaseSettings):
@@ -64,7 +65,6 @@ class Configs(BaseSettings):
     EMBEDDING_MODEL: str = "text-embedding-3-small"
     EMBEDDING_MAX_RETRIES: int = 5
     EMBEDDING_MAX_BATCH_SIZE: int = 256
-    DIMENSIONS: int = 384
 
     # LLM
     LLM_PROVIDER: SUPPORTED_LLM_PROVIDERS = "openai"

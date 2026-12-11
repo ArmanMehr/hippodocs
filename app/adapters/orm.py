@@ -16,7 +16,7 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import registry, relationship
 
-from app.configs import get_settings
+from app.configs import EMBEDDING_DIMENSIONS
 from app.domain.models import (
     Chunk,
     Content,
@@ -27,7 +27,7 @@ from app.domain.models import (
 
 
 class EmbeddingVector(TypeDecorator[Vector]):
-    impl = Vector(get_settings().DIMENSIONS)
+    impl = Vector(EMBEDDING_DIMENSIONS)
     cache_ok = True
 
     @override
