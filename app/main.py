@@ -9,7 +9,7 @@ from fastapi import FastAPI, Request, Response, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from langfuse import propagate_attributes
-from slowapi import _rate_limit_exceeded_handler
+from slowapi.errors import RateLimitExceeded
 from sqlalchemy.exc import InterfaceError, OperationalError
 from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware
 
@@ -61,7 +61,15 @@ app.include_router(api_v1_router)
 # FIX: Change the trusted host for deployment
 app.add_middleware(ProxyHeadersMiddleware, trusted_hosts="*")
 app.state.limiter = limiter
-app.add_exception_handler(RateLimitError, _rate_limit_exceeded_handler)  # type: ignore
+
+
+@app.exception_handler(RateLimitExceeded)
+async def rate_limit_exception_handler(
+    _: Request, exc: RateLimitExceeded
+) -> JSONResponse:
+    error = RateLimitError(detail=exc.detail)
+    structlog.contextvars.bind_contextvars(error_code=error.error_code)
+    return JSONResponse(status_code=error.status_code, content=error_payload(error))
 
 
 @app.middleware("http")
@@ -75,7 +83,6 @@ async def request_logging_middleware(
         request_id = uuid.uuid4().hex
 
     structlog.contextvars.bind_contextvars(request_id=request_id)
-
     start_time = time.perf_counter()
 
     # TODO: Add session_id for multi-turn chat sessions
